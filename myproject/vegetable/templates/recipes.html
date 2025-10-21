@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add Recipe</title>
+</head>
+<body style="background-color:#f2f2f2; font-family: Arial, sans-serif;">
+
+<div style="display:flex; flex-direction:column; align-items:center; padding:20px;">
+
+    <!-- Add Recipe Form -->
+    <form method="POST" enctype="multipart/form-data"
+          style="background-color:#fff; padding:20px; border:2px solid #4CAF50; border-radius:10px; width:350px; margin-bottom:20px; box-shadow:0 0 10px rgba(0,0,0,0.1);">
+        {% csrf_token %}
+        <h2 style="text-align:center; color:#4CAF50; margin-bottom:15px;">Add a Recipe</h2>
+
+        <div style="margin-bottom:12px;">
+            <label for="recipe_name" style="font-weight:bold;">Recipe Name:</label><br>
+            <input type="text" id="recipe_name" name="recipe_name" required style="width:100%; padding:6px; border:1px solid #ccc; border-radius:5px;">
+        </div>
+
+        <div style="margin-bottom:12px;">
+            <label for="recipe_description" style="font-weight:bold;">Recipe Description:</label><br>
+            <textarea id="recipe_description" name="recipe_description" rows="3" required style="width:100%; padding:6px; border:1px solid #ccc; border-radius:5px;"></textarea>
+        </div>
+
+        <div style="margin-bottom:15px;">
+            <label for="recipe_image" style="font-weight:bold;">Recipe Image:</label><br>
+            <input type="file" id="recipe_image" name="recipe_image" required style="width:100%; padding:4px; border:1px solid #ccc; border-radius:5px;">
+        </div>
+
+        <div style="text-align:center;">
+            <button type="submit" style="background-color:#4CAF50; color:white; padding:8px 18px; border:none; border-radius:5px; cursor:pointer;">
+                Add Recipe
+            </button>
+        </div>
+    </form>
+
+    <!-- Search Form -->
+    <form method="GET" action="{% url 'recipes' %}" style="margin-bottom:20px; display:flex; gap:10px; align-items:center;">
+        <input type="text" name="q" placeholder="Search food..." value="{{ request.GET.q }}" 
+               style="padding:6px; border:1px solid #ccc; border-radius:5px; width:250px;">
+        <button type="submit" style="background-color:#2196F3; color:white; padding:6px 14px; border:none; border-radius:5px; cursor:pointer;">
+            Search
+        </button>
+    </form>
+
+    <!-- Recipe Table -->
+    <h3 style="color:#4CAF50; margin-bottom:10px;">All Recipes</h3>
+    <table border="1" cellspacing="0" cellpadding="8" style="width:100%; max-width:800px; background:#fff; border-collapse:collapse; text-align:center;">
+        <thead style="background:#4CAF50; color:white;">
+            <tr>
+                <th>Name</th>
+                <th>Description</th>
+                <th>Image</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for recipe in recipes %}
+            <tr>
+                <td>{{ recipe.recipe_name }}</td>
+                <td>{{ recipe.recipe_description }}</td>
+                <td>
+                    {% if recipe.recipe_image %}
+                        <img src="{{ recipe.recipe_image.url }}" alt="{{ recipe.recipe_name }}" style="width:120px; border-radius:6px;">
+                    {% else %}
+                        No Image
+                    {% endif %}
+                </td>
+                <td>
+                    <form method="POST" action="{% url 'delete_recipe' recipe.id %}" style="display:inline;">
+                        {% csrf_token %}
+                        <button type="submit" style="background:red; color:white; padding:6px 12px; border:none; border-radius:5px; cursor:pointer;">
+                            Delete
+                        </button>
+                    </form>
+                </td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="4" style="color:gray;">No recipes added yet.</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+</div>
+</body>
+</html>

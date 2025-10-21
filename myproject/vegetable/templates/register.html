@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"> <!-- Added viewport for responsiveness -->
+    <title>Register Page</title>
+    <style>
+        /* Basic styling for better appearance */
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            color: #333;
+            margin: 0;
+            padding: 20px;
+        }
+        center {
+            background-color: #fff;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            max-width: 400px;
+            margin: 50px auto;
+        }
+        h1 {
+            color: #333;
+            margin-bottom: 25px;
+        }
+        form label {
+            display: block;
+            text-align: left;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+        form input[type="text"],
+        form input[type="password"] {
+            width: calc(100% - 20px); /* Adjust for padding */
+            padding: 10px;
+            margin-bottom: 15px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            box-sizing: border-box; /* Include padding in width */
+        }
+        form input[type="submit"] {
+            background-color: #4CAF50;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 16px;
+            margin-top: 20px;
+        }
+        form input[type="submit"]:hover {
+            background-color: #45a049;
+        }
+        .messages {
+            list-style: none;
+            padding: 0;
+            margin-bottom: 20px;
+            text-align: left;
+        }
+        .messages li {
+            padding: 10px;
+            margin-bottom: 10px;
+            border-radius: 4px;
+            font-weight: bold;
+        }
+        /* Django message tags styling */
+        .info { background-color: #d1ecf1; color: #0c5460; border: 1px solid #bee5eb; }
+        .success { background-color: #d4edda; color: #155724; border: 1px solid #c3e6cb; }
+        .warning { background-color: #fff3cd; color: #856404; border: 1px solid #ffeeba; }
+        .error { background-color: #f8d7da; color: #721c24; border: 1px solid #f5c6cb; }
+    </style>
+</head>
+<body>
+    <center>
+        <h1>Registration</h1>
+        <!-- Correct form structure for Django -->
+        <form method="POST" action=""> <!-- action can be empty to post to current URL or specify a URL name -->
+            {% csrf_token %} <!-- ALWAYS include for POST forms in Django -->
+
+            <!-- Django messages rendering -->
+            {% if messages %}
+                <ul class="messages">
+                    {% for message in messages %}
+                        <li{% if message.tags %} class="{{ message.tags }}"{% endif %}>
+                            {{ message }}
+                        </li>
+                    {% endfor %}
+                </ul>
+            {% endif %}
+            
+            <!-- Using Django form fields for better practice -->
+            <!-- If you're passing a Django form object (e.g., UserCreationForm) to the template -->
+            <!-- {{ form.as_p }}  <-- This would render all fields as paragraphs. -->
+            <!-- Or render fields individually: -->
+
+            <label for="id_first_name">First Name:</label><br>
+            <input type="text" id="id_first_name" name="first_name" placeholder="First Name" required><br><br>
+
+            <label for="id_last_name">Last Name:</label><br>
+            <input type="text" id="id_last_name" name="last_name" placeholder="Last Name" required><br><br>
+
+            <label for="id_username">Username:</label><br>
+            <input type="text" id="id_username" name="username" placeholder="User Name" required><br><br>
+
+            <label for="id_password1">Password:</label><br>
+            <input type="password" id="id_password1" name="password" placeholder="Enter password" required><br><br>
+
+            <label for="id_password2">Confirm Password:</label><br>
+            <input type="password" id="id_password2" name="password2" placeholder="Confirm password" required><br><br>
+            
+            <!-- "Check me out" checkbox removed for a standard registration form -->
+            
+            <p>Already have an account? <a href="/login/">Login</a></p>
+
+            <input type="submit" value="Register">
+        </form>
+    </center>
+</body>
+</html>
